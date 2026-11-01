@@ -37,6 +37,17 @@ return {
         desc = 'Toggle overseer [T]ask list',
       },
     },
+    config = function(_, opts)
+      require('overseer').setup(opts)
+
+      -- Route Overseer's floating task output through the shared float from
+      -- config/terminal.lua instead of opening its own fullscreen float.
+      local layout = require('overseer.layout')
+      local open_fullscreen_float = layout.open_fullscreen_float
+      layout.open_fullscreen_float = function(bufnr)
+        return require('config.terminal').open_buf(bufnr) or open_fullscreen_float(bufnr)
+      end
+    end,
     ---@module 'overseer'
     ---@type overseer.Config
     opts = {

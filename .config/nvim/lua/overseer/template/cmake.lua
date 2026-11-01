@@ -18,8 +18,15 @@ local shared = require 'overseer.shared'
 
 ---@type overseer.TemplateFileProvider
 return {
+  -- The generated tasks embed the current buffer's stem, so the buffer has to
+  -- be part of the cache key. Keying on CMakeLists.txt alone would reuse the
+  -- first file's tasks for every other file in the project.
   cache_key = function(opts)
-    return shared.find('CMakeLists.txt', opts.dir)
+    local cmakelists = shared.find('CMakeLists.txt', opts.dir)
+    if not cmakelists then
+      return nil
+    end
+    return table.concat({ cmakelists, vim.fn.expand '%:p' }, ':')
   end,
 
   generator = function(opts)
@@ -31,7 +38,10 @@ return {
       return 'Command "cmake" not found'
     end
 
-    local root = vim.fs.dirname(cmakelists)
+    -- Absolute because the run step executes build/<stem>: jobstart() resolves a
+    -- relative cmd[1] against nvim's cwd, not the task's cwd, so it refuses to
+    -- start the program when nvim was opened outside the project root.
+    local root = vim.fn.fnamemodify(vim.fs.dirname(cmakelists), ':p')
     local stem = shared.stem()
 
     local function task(name, tags, cmd, components)
@@ -68,7 +78,7 @@ return {
             cwd = root,
             components = shared.chain_run(shared.build_components, {
               name = 'run ' .. stem,
-              cmd = { 'build/' .. stem },
+              cmd = { vim.fs.joinpath(root, 'build', stem) },
               cwd = root,
               components = shared.run_components,
             }),

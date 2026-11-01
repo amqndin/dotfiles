@@ -6,8 +6,15 @@ local shared = require 'overseer.shared'
 
 ---@type overseer.TemplateFileProvider
 return {
+  -- The generated tasks embed the current buffer's stem, so the buffer has to
+  -- be part of the cache key. Keying on the Makefile alone would reuse the
+  -- first file's tasks for every other file in the project.
   cache_key = function(opts)
-    return shared.find('Makefile', opts.dir) or shared.find('makefile', opts.dir)
+    local makefile = shared.find('Makefile', opts.dir) or shared.find('makefile', opts.dir)
+    if not makefile then
+      return nil
+    end
+    return table.concat({ makefile, vim.fn.expand '%:p' }, ':')
   end,
 
   generator = function(opts)
@@ -19,7 +26,10 @@ return {
       return 'Command "make" not found'
     end
 
-    local root = vim.fs.dirname(makefile)
+    -- Absolute because the run step executes ./<stem>: jobstart() resolves a
+    -- relative cmd[1] against nvim's cwd, not the task's cwd, and refuses to
+    -- start when that is not the project root.
+    local root = vim.fn.fnamemodify(vim.fs.dirname(makefile), ':p')
     local stem = shared.stem()
 
     local function task(name, tags, cmd, components)
@@ -44,7 +54,7 @@ return {
             cwd = root,
             components = shared.chain_run(shared.build_components, {
               name = 'run ' .. stem,
-              cmd = { './' .. stem },
+              cmd = { vim.fs.joinpath(root, stem) },
               cwd = root,
               components = shared.run_components,
             }),

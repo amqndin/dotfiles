@@ -53,3 +53,6 @@ vim.g.loaded_gzip = 1
 vim.g.loaded_tutor = 1
 
 vim.cmd('filetype plugin on')
+if vim.g.neovide then
+  vim.g.neovide_progress_bar_enabled = false
+end

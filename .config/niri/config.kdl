@@ -1,7 +1,7 @@
 include "input.kdl"
 include "layout.kdl"
 include "rules.kdl"
-include "binds.kdl"
+include "binds-dux.kdl"
 include "options.kdl"
 
-spawn-at-startup "noctalia"
+spawn-at-startup "dms" "run"

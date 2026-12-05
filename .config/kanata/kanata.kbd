@@ -29,9 +29,9 @@
 )
 
 (deflayermap (v-down)
-  k (cmd noctalia msg nightlight-force-toggle)
-  j (cmd noctalia msg notification-invoke-latest)
-  m (cmd noctalia msg notification-clear-active)
+  k (cmd dms ipc call night toggle)
+  j (cmd dms ipc call notifications invokeLast)
+  m (cmd dms ipc call notifications dismiss)
 )
 
 (deflayermap (f-down)

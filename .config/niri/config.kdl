@@ -4,4 +4,4 @@ include "rules.kdl"
 include "binds-dux.kdl"
 include "options.kdl"
 
-spawn-at-startup "dms" "run"
+// spawn-at-startup "dms" "run" is handled by the systemd user service

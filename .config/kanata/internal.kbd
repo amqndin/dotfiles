@@ -68,14 +68,6 @@
   . (t! niri focus-workspace 10)
 )
 
-(deftemplate power-control ()
-  (tap-dance 300 (
-    (cmd systemctl suspend)
-    (cmd systemctl reboot)
-    (cmd systemctl poweroff)
-  ))
-)
-
 (deftemplate focus-columns ()
   j (t! niri focus-column 1)
   k (t! niri focus-column 2)

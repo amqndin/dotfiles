@@ -15,7 +15,6 @@
 
   rmet (t! tap-holdy (layer-switch empty) rmet)
   caps esc
-  right (t! power-control)
 )
 
 (deflayermap (i-down)

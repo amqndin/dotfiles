@@ -278,6 +278,9 @@
     },
     "dms_settings_search": {
       "trigger": "?"
+    },
+    "dms_vpn": {
+      "trigger": "vpn"
     }
   },
   "launcherStyle": "full",

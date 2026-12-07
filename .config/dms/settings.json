@@ -326,7 +326,7 @@
   "osdWorkspaceEnabled": false,
   "osdPowerProfileEnabled": true,
   "osdAlwaysShowValue": true,
-  "wellbeingEnabled": true,
+  "wellbeingEnabled": false,
   "batterySuspendBehavior": 2,
   "batterySuspendTimeout": 1800,
   "avatarRing": "primary",

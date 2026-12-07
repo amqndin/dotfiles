@@ -35,6 +35,11 @@
           "showOccupiedWorkspacesOnly": true,
           "maxWorkspaceIcons": 3,
           "workspaceAppIconSizeOffset": 0
+        },
+        {
+          "id": "runningApps",
+          "enabled": true,
+          "runningAppsCurrentWorkspace": true
         }
       ],
       "centerWidgets": [
@@ -42,7 +47,7 @@
         {
           "id": "clock",
           "enabled": true,
-          "clockCompactMode": true,
+          "clockCompactMode": false,
           "clockDateOrder": "timeFirst",
           "clockNotificationBadge": false,
           "overflowMode": "section"
@@ -97,7 +102,7 @@
       "widgetOutlineColor": "primary",
       "widgetOutlineOpacity": 1,
       "widgetOutlineThickness": 1,
-      "fontScale": 1,
+      "fontScale": 1.15,
       "iconScale": 1,
       "autoHide": false,
       "autoHideStrict": false,
@@ -134,7 +139,8 @@
       "islandFreeEdgeMargin": 1,
       "islandInteractionMode": "hybrid",
       "islandOuterGap": 0,
-      "islandAlongOffset": 0
+      "islandAlongOffset": 0,
+      "island": false
     },
     {
       "id": "dot1796454054206",
@@ -516,5 +522,25 @@
   ],
   "spotlightSectionViewModes": {
     "plugin_niriWindows": "list"
-  }
+  },
+  "blurBorderEnabled": false,
+  "blurBorderColor": "outline",
+  "blurBorderOpacity": 0.35,
+  "blurLayerOutlineOpacity": 0,
+  "floatingWindowSyncGlobal": true,
+  "fontScale": 1,
+  "fontFamily": "Inter",
+  "launcherPluginOrder": [
+    "dms_power",
+    "dms_vpn",
+    "dms_qr_generator",
+    "dms_settings_search",
+    "dms_clipboard_search",
+    "calculator",
+    "dankObsidian",
+    "emojiLauncher",
+    "dankTranslate",
+    "niriWindows"
+  ],
+  "rememberLastQuery": true
 }

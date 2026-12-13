@@ -542,5 +542,6 @@
     "dankTranslate",
     "niriWindows"
   ],
-  "rememberLastQuery": true
+  "rememberLastQuery": true,
+  "lockBeforeSuspend": true
 }
